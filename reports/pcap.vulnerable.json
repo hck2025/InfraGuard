@@ -1,0 +1,146 @@
+{
+  "module": "pcap",
+  "scenario": "vulnerable",
+  "target": "synthetic:pcap/vulnerable.pcap",
+  "findings": [
+    {
+      "id": "PCP-01",
+      "title": "포트 스캔",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "60초 슬라이딩 윈도우 내 고유 SYN 목적지 포트, 임계값=20, 최대=25, 의심 대상={'10.0.0.66 → 10.0.0.10': 25}",
+      "expected": "60초 내 같은 출발지·목적지에 20개 이상 SYN 목적지 포트 없음",
+      "remediation": "스캔 출발지를 조사하고 관리망 접근을 제한하세요.",
+      "category": "트래픽 분석",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "PCP-02",
+      "title": "SSH 무차별 대입",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "60초 내 SSH 새 연결(동일 SYN 재전송 제외), 임계값=10, 최대=12, 의심 대상={'10.0.0.67 → 10.0.0.10': 12}",
+      "expected": "60초 내 같은 출발지·목적지 SSH 새 연결 10개 미만",
+      "remediation": "SSH 접속 로그를 확인하고 키 인증·접속 제한을 적용하세요.",
+      "category": "트래픽 분석",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "PCP-03",
+      "title": "평문 자격증명",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "평문 자격증명 지표 3패킷; 10.0.0.68 → 10.0.0.10: FTP USER FAKE****, FTP PASS FAKE****; 10.0.0.68 → 10.0.0.10: Telnet FAKE****; 10.0.0.68 → 10.0.0.10: HTTP Basic RkFL****",
+      "expected": "FTP USER/PASS, Telnet 페이로드, HTTP Basic 없음",
+      "remediation": "SFTP·SSH·HTTPS로 전환하고 노출된 자격증명을 교체하세요.",
+      "category": "트래픽 분석",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "PCP-04",
+      "title": "DNS 터널링 의심",
+      "severity": "medium",
+      "status": "FAIL",
+      "evidence": "레이블 길이 40자 이상 또는 엔트로피 4.0 이상 DNS 질의, 임계값=5, 최대=7, 의심 대상={'10.0.0.69 → 10.0.0.53': 7}",
+      "expected": "긴 레이블(40자) 또는 고엔트로피(4.0) 질의가 출발지별 5개 미만",
+      "remediation": "DNS 질의와 단말 프로세스를 조사하고 허용 DNS를 제한하세요.",
+      "category": "트래픽 분석",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "PCP-05",
+      "title": "평문 프로토콜 사용",
+      "severity": "low",
+      "status": "FAIL",
+      "evidence": "평문 프로토콜 포트별 패킷 수: {21: 1, 23: 1, 80: 1}",
+      "expected": "21/23/80 포트 트래픽 없음",
+      "remediation": "평문 프로토콜을 암호화된 프로토콜로 전환하세요.",
+      "category": "트래픽 분석",
+      "kisa_ref": null,
+      "references": []
+    }
+  ],
+  "scanned_at": "2026-12-12T00:00:00Z",
+  "schema_version": "1.0",
+  "tool_version": "0.1.0",
+  "extras": {
+    "reader": "scapy",
+    "packet_count": 64,
+    "top_sources": [
+      {
+        "ip": "10.0.0.66",
+        "count": 25
+      },
+      {
+        "ip": "192.168.1.10",
+        "count": 17
+      },
+      {
+        "ip": "10.0.0.67",
+        "count": 12
+      },
+      {
+        "ip": "10.0.0.69",
+        "count": 7
+      },
+      {
+        "ip": "10.0.0.68",
+        "count": 3
+      }
+    ],
+    "timeline": [
+      {
+        "time": "00:00:00",
+        "count": 21
+      },
+      {
+        "time": "00:00:10",
+        "count": 20
+      },
+      {
+        "time": "00:00:20",
+        "count": 9
+      },
+      {
+        "time": "00:00:30",
+        "count": 5
+      },
+      {
+        "time": "00:00:40",
+        "count": 2
+      },
+      {
+        "time": "00:00:50",
+        "count": 1
+      },
+      {
+        "time": "00:01:00",
+        "count": 1
+      },
+      {
+        "time": "00:01:10",
+        "count": 1
+      },
+      {
+        "time": "00:01:20",
+        "count": 1
+      },
+      {
+        "time": "00:01:30",
+        "count": 1
+      },
+      {
+        "time": "00:01:40",
+        "count": 1
+      },
+      {
+        "time": "00:01:50",
+        "count": 1
+      }
+    ]
+  }
+}

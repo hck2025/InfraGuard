@@ -10,3 +10,5 @@
 - 2026-12-12: run_all은 외부 통신 금지 때문에 Docker 이미지 자동 pull/build 대신 이미 로컬에 있는 프로젝트 이미지만 network=none으로 실행하고, 없으면 fixture로 대체한다. Dockerfile의 수동 빌드는 별도 환경에서 수행할 수 있도록 문서화한다.
 - 2026-12-12: npm 캐시의 실제 tarball에서 메타데이터를 복원해 격리된 로컬 캐시를 만들었다. 이어 로컬에 제공된 Recharts 3.11.3 캐시를 확인해 정식 의존성으로 고정했으며 모든 npm 설치는 --offline으로 실행했다. SVG 대체 구현은 최종 코드에서 제거했다.
 - 2026-12-12: 별도 TypeScript ESLint 파서 다운로드를 피하기 위해 TS/TSX 실행 코드를 TypeScript 내장 변환기로 JSX 변환 후 ESLint로 검사하고, 원본의 타입·미사용 선언은 strict tsc로 검사한다.
+- 2026-12-12: DNS 터널링 의심 임계값은 같은 출발지·목적지에서 조건을 만족하는 질의 5개, 레이블 엔트로피는 Shannon bits/character로 결정했다. 스캔/SSH는 60초 슬라이딩 윈도우이며 SSH SYN 재전송은 제외한다.
+- 2026-12-12: M6 시작 시 scapy가 없어 classic Ethernet/IPv4 표준 라이브러리 코덱도 구현했다. 이후 로컬 scapy 2.8.0 설치본이 확인되어 커밋 PCAP은 scapy로 생성·검증했고, 대체 코덱과의 판독 결과도 테스트했다. 드라이버 없이 파일만 읽고 쓴다.
