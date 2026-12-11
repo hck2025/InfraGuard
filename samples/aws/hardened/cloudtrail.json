@@ -1,0 +1,9 @@
+{
+  "Trails": [
+    {
+      "Name": "demo-trail",
+      "IsMultiRegionTrail": true,
+      "IsLogging": true
+    }
+  ]
+}

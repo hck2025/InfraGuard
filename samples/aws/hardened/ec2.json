@@ -1,0 +1,37 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-demo",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "IpRanges": [
+            {
+              "CidrIp": "10.0.0.0/8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Reservations": [
+    {
+      "Instances": [
+        {
+          "InstanceId": "i-demo",
+          "MetadataOptions": {
+            "HttpTokens": "required"
+          }
+        }
+      ]
+    }
+  ],
+  "Volumes": [
+    {
+      "VolumeId": "vol-demo",
+      "Encrypted": true
+    }
+  ]
+}

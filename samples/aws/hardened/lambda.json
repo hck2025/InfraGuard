@@ -1,0 +1,27 @@
+{
+  "Functions": [
+    {
+      "FunctionName": "demo-function",
+      "Role": "arn:aws:iam::000000000000:role/demo-role",
+      "RolePolicies": [
+        {
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::demo-private/*"
+            }
+          ]
+        }
+      ],
+      "Environment": {
+        "Variables": {
+          "APP_MODE": "demo"
+        }
+      },
+      "FunctionUrlConfig": {
+        "AuthType": "AWS_IAM"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "Functions": [
+    {
+      "FunctionName": "demo-function",
+      "Role": "arn:aws:iam::000000000000:role/demo-role",
+      "RolePolicies": [
+        {
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "*",
+              "Resource": "*"
+            }
+          ]
+        }
+      ],
+      "Environment": {
+        "Variables": {
+          "DB_PASSWORD": "FAKE_PASSWORD_ONLY",
+          "API_TOKEN": "AKIAEXAMPLEFAKEKEY01"
+        }
+      },
+      "FunctionUrlConfig": {
+        "AuthType": "NONE"
+      }
+    }
+  ]
+}

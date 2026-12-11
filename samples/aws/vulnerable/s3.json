@@ -1,0 +1,35 @@
+{
+  "AccountPublicAccessBlock": {
+    "BlockPublicAcls": false,
+    "IgnorePublicAcls": false,
+    "BlockPublicPolicy": false,
+    "RestrictPublicBuckets": false
+  },
+  "Buckets": [
+    {
+      "Name": "demo-bucket",
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": false,
+        "IgnorePublicAcls": false,
+        "BlockPublicPolicy": false,
+        "RestrictPublicBuckets": false
+      },
+      "Policy": {
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::demo-bucket/*"
+          }
+        ]
+      },
+      "ServerSideEncryptionConfiguration": {
+        "Rules": []
+      },
+      "Versioning": {
+        "Status": "Suspended"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "AccountSummary": {
+    "AccountMFAEnabled": 0,
+    "AccountAccessKeysPresent": 1
+  },
+  "Users": [
+    {
+      "UserName": "demo-user",
+      "LoginProfile": {
+        "UserName": "demo-user"
+      },
+      "MFADevices": [],
+      "AccessKeys": [
+        {
+          "AccessKeyId": "AKIAEXAMPLEFAKEKEY01",
+          "Status": "Active",
+          "CreateDate": "2025-01-01T00:00:00Z"
+        }
+      ],
+      "AttachedPolicies": [
+        {
+          "PolicyArn": "arn:aws:iam::000000000000:policy/demo-policy"
+        }
+      ],
+      "InlinePolicies": []
+    }
+  ],
+  "Groups": [],
+  "Roles": [
+    {
+      "RoleName": "demo-role",
+      "Arn": "arn:aws:iam::000000000000:role/demo-role",
+      "AttachedPolicies": [],
+      "InlinePolicies": [
+        {
+          "PolicyDocument": {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "Policies": [
+    {
+      "Arn": "arn:aws:iam::000000000000:policy/demo-policy",
+      "PolicyDocument": {
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  ]
+}
