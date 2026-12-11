@@ -1,0 +1,131 @@
+{
+  "module": "network",
+  "scenario": "vulnerable",
+  "target": "fixture:network/vulnerable",
+  "findings": [
+    {
+      "id": "NET-01",
+      "title": "방화벽 INPUT 기본 정책",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "INPUT 정책=ACCEPT, 마지막 target=DROP",
+      "expected": "INPUT 기본 정책을 DROP/REJECT으로 설정하세요.",
+      "remediation": "INPUT 기본 정책을 DROP/REJECT으로 설정하세요.",
+      "category": "방화벽",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-02",
+      "title": "관리 포트 전체 공개",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "공개 관리 포트 룰 행: [5, 6]",
+      "expected": "관리 포트 출발지를 관리망으로 제한하세요.",
+      "remediation": "관리 포트 출발지를 관리망으로 제한하세요.",
+      "category": "방화벽",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-03",
+      "title": "any-any 허용 룰",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "any-any 룰 행: [5]",
+      "expected": "조건 없는 ACCEPT 룰을 제거하세요.",
+      "remediation": "조건 없는 ACCEPT 룰을 제거하세요.",
+      "category": "방화벽",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-04",
+      "title": "DB 포트 외부 노출",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "공개 DB 포트 룰 행: [5, 7]",
+      "expected": "DB 포트는 내부 애플리케이션 대역에만 허용하세요.",
+      "remediation": "DB 포트는 내부 애플리케이션 대역에만 허용하세요.",
+      "category": "방화벽",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-05",
+      "title": "섀도잉(무효) 룰",
+      "severity": "medium",
+      "status": "FAIL",
+      "evidence": "섀도잉 행 쌍: [(5, 8), (6, 8)]",
+      "expected": "앞선 광범위 룰과 겹치는 룰의 순서·범위를 검토하세요.",
+      "remediation": "앞선 광범위 룰과 겹치는 룰의 순서·범위를 검토하세요.",
+      "category": "방화벽",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-06",
+      "title": "거부 트래픽 로깅",
+      "severity": "low",
+      "status": "FAIL",
+      "evidence": "LOG 룰 행: []",
+      "expected": "거부 전 LOG 룰을 추가하세요.",
+      "remediation": "거부 전 LOG 룰을 추가하세요.",
+      "category": "방화벽",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-07",
+      "title": "WireGuard AllowedIPs 과다 허용",
+      "severity": "medium",
+      "status": "FAIL",
+      "evidence": "과도한 AllowedIPs Peer: [1]",
+      "expected": "서버 Peer의 AllowedIPs를 해당 Peer 주소로 제한하세요.",
+      "remediation": "서버 Peer의 AllowedIPs를 해당 Peer 주소로 제한하세요.",
+      "category": "VPN",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-08",
+      "title": "WireGuard PresharedKey 사용",
+      "severity": "low",
+      "status": "FAIL",
+      "evidence": "PresharedKey 미설정 Peer: [1]",
+      "expected": "모든 Peer에 별도의 PresharedKey를 설정하세요.",
+      "remediation": "모든 Peer에 별도의 PresharedKey를 설정하세요.",
+      "category": "VPN",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-09",
+      "title": "OpenVPN 암호 알고리즘",
+      "severity": "high",
+      "status": "FAIL",
+      "evidence": "cipher=['BF-CBC'], auth=['SHA1'], 취약 설정: ['BF-CBC', 'SHA1']",
+      "expected": "AES-GCM 등 강한 암호와 SHA256 이상을 사용하세요.",
+      "remediation": "AES-GCM 등 강한 암호와 SHA256 이상을 사용하세요.",
+      "category": "VPN",
+      "kisa_ref": null,
+      "references": []
+    },
+    {
+      "id": "NET-10",
+      "title": "OpenVPN TLS 보호",
+      "severity": "medium",
+      "status": "FAIL",
+      "evidence": "TLS 보호=False, 최소 버전=1.0",
+      "expected": "tls-crypt/tls-auth 및 tls-version-min 1.2 이상을 설정하세요.",
+      "remediation": "tls-crypt/tls-auth 및 tls-version-min 1.2 이상을 설정하세요.",
+      "category": "VPN",
+      "kisa_ref": null,
+      "references": []
+    }
+  ],
+  "scanned_at": "2026-12-12T00:00:00Z",
+  "schema_version": "1.0",
+  "tool_version": "0.1.0",
+  "extras": {}
+}

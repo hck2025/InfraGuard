@@ -1,0 +1,9 @@
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+-A INPUT -j ACCEPT
+-A INPUT -p tcp -m multiport --dports 22,3389,5985,5986 -j ACCEPT
+-A INPUT -p tcp --dport 3306 -j ACCEPT
+-A INPUT -s 10.0.0.0/8 -p tcp --dport 22 -j DROP
+COMMIT
