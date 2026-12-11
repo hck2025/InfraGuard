@@ -11,13 +11,15 @@
 - [x] M3 Linux 점검
   - 읽기 전용 Bash 15개 점검·권한 fixture·Dockerfile 2종 구현. WSL 임시 디렉터리에서 취약 15 FAIL / 조치 15 PASS.
   - 전체 17 passed, Bash 문법과 리포트 스키마 검증 통과. shellcheck 미설치로 해당 선택 검증은 생략.
-- [ ] M4 Windows 점검
+- [x] M4 Windows 점검
+  - Collect/Evaluate 분리, 관리자 권한 오류, facts 문서·12개 점검 구현.
+  - Windows PowerShell 5.1 facts 실제 실행: 취약 12 FAIL / 조치 12 PASS, 누락 facts ERROR. 전체 20 passed.
 - [ ] M5 파이프라인 및 웹
 - [ ] M6 PCAP 분석
 - [ ] M7 문서 및 CI, 최종 점검
 
 ## 다음 할 일
-M4 Windows 점검 구현.
+M5 파이프라인·대시보드 구현.
 
 ## 알려진 이슈
 외부 다운로드 금지. 의존성은 로컬 캐시에서 확인 중이며 미설치 항목은 실행 결과와 구분하여 기록한다.

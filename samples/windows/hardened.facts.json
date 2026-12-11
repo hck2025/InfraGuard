@@ -1,0 +1,62 @@
+{
+  "Users": [
+    {
+      "Name": "InfraAdmin",
+      "SID": "S-1-5-21-000000-500",
+      "Enabled": true
+    },
+    {
+      "Name": "Guest",
+      "SID": "S-1-5-21-000000-501",
+      "Enabled": false
+    }
+  ],
+  "Policy": {
+    "LockoutThreshold": 5,
+    "MinimumPasswordLength": 12,
+    "MaximumPasswordAge": 90,
+    "ClearTextPassword": 0
+  },
+  "Shares": [
+    "IPC$"
+  ],
+  "AutoShareServer": 0,
+  "AutoShareWks": 0,
+  "FirewallProfiles": [
+    {
+      "Name": "Domain",
+      "Enabled": true
+    },
+    {
+      "Name": "Private",
+      "Enabled": true
+    },
+    {
+      "Name": "Public",
+      "Enabled": true
+    }
+  ],
+  "RDP": {
+    "Disabled": false,
+    "UserAuthentication": 1
+  },
+  "SMB1": {
+    "ServerEnabled": false,
+    "FeatureEnabled": false
+  },
+  "RemoteRegistry": {
+    "Status": "Stopped",
+    "StartType": "Disabled"
+  },
+  "Audit": {
+    "Logon": {
+      "Success": true,
+      "Failure": true
+    },
+    "Logoff": {
+      "Success": true,
+      "Failure": true
+    }
+  },
+  "Errors": {}
+}

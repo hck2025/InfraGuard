@@ -1,0 +1,63 @@
+{
+  "Users": [
+    {
+      "Name": "Administrator",
+      "SID": "S-1-5-21-000000-500",
+      "Enabled": true
+    },
+    {
+      "Name": "Guest",
+      "SID": "S-1-5-21-000000-501",
+      "Enabled": true
+    }
+  ],
+  "Policy": {
+    "LockoutThreshold": 0,
+    "MinimumPasswordLength": 4,
+    "MaximumPasswordAge": 999,
+    "ClearTextPassword": 1
+  },
+  "Shares": [
+    "IPC$",
+    "C$"
+  ],
+  "AutoShareServer": 1,
+  "AutoShareWks": 1,
+  "FirewallProfiles": [
+    {
+      "Name": "Domain",
+      "Enabled": false
+    },
+    {
+      "Name": "Private",
+      "Enabled": false
+    },
+    {
+      "Name": "Public",
+      "Enabled": false
+    }
+  ],
+  "RDP": {
+    "Disabled": false,
+    "UserAuthentication": 0
+  },
+  "SMB1": {
+    "ServerEnabled": true,
+    "FeatureEnabled": true
+  },
+  "RemoteRegistry": {
+    "Status": "Running",
+    "StartType": "Automatic"
+  },
+  "Audit": {
+    "Logon": {
+      "Success": false,
+      "Failure": false
+    },
+    "Logoff": {
+      "Success": false,
+      "Failure": false
+    }
+  },
+  "Errors": {}
+}
