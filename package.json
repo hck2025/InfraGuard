@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "react-is": "^19.3.1",
+    "recharts": "^3.11.3"
+  }
+}
