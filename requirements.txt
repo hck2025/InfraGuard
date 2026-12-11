@@ -1,0 +1,2 @@
+jsonschema>=4.10,<5
+scapy>=2.5,<3

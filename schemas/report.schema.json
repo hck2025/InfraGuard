@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InfraGuard report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "module",
+    "scenario",
+    "target",
+    "scanned_at",
+    "tool_version",
+    "findings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "module": {
+      "enum": [
+        "linux",
+        "windows",
+        "network",
+        "aws",
+        "pcap"
+      ]
+    },
+    "scenario": {
+      "enum": [
+        "vulnerable",
+        "hardened"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scanned_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "extras": {
+      "type": "object"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kisa_ref",
+        "title",
+        "category",
+        "severity",
+        "status",
+        "evidence",
+        "expected",
+        "remediation",
+        "references"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^(LNX|WIN|NET|AWS|PCP)-[0-9]{2}$"
+        },
+        "kisa_ref": {
+          "enum": [
+            null,
+            "U-01",
+            "U-02",
+            "U-03",
+            "U-04",
+            "U-05"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NA",
+            "MANUAL",
+            "ERROR"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}
