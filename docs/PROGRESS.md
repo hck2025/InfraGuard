@@ -14,12 +14,14 @@
 - [x] M4 Windows 점검
   - Collect/Evaluate 분리, 관리자 권한 오류, facts 문서·12개 점검 구현.
   - Windows PowerShell 5.1 facts 실제 실행: 취약 12 FAIL / 조치 12 PASS, 누락 facts ERROR. 전체 20 passed.
-- [ ] M5 파이프라인 및 웹
+- [x] M5 파이프라인 및 웹
+  - 오프라인 전체 파이프라인·결정적 집계·Recharts 한국어 대시보드·Netlify 설정 구현.
+  - `run_all.py --skip-docker` 성공, 전체 21 passed(재실행 바이트 동일성 포함). npm ci/build/lint/tsc 통과, 빌드 경고 없음.
 - [ ] M6 PCAP 분석
 - [ ] M7 문서 및 CI, 최종 점검
 
 ## 다음 할 일
-M5 파이프라인·대시보드 구현.
+M6 PCAP 분석·합성 데이터 검증.
 
 ## 알려진 이슈
-외부 다운로드 금지. 의존성은 로컬 캐시에서 확인 중이며 미설치 항목은 실행 결과와 구분하여 기록한다.
+외부 다운로드 금지. scapy 로컬 설치본은 아직 확인되지 않았으며 M6에서 오프라인 처리 방식을 결정한다.

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,7 +16,8 @@ def linux_command(*args):
         return ["wsl", "-d", "Ubuntu", "-u", "root", "--", "bash", root + "/tools/linux_fixture.sh", root, *args]
     if not shutil.which("bash"):
         pytest.skip("Bash 환경 없음")
-    return ["bash", str(ROOT / "tools/linux_fixture.sh"), str(ROOT), *args]
+    prefix = ["sudo", "-n"] if hasattr(os, "geteuid") and os.geteuid() != 0 and shutil.which("sudo") else []
+    return prefix + ["bash", str(ROOT / "tools/linux_fixture.sh"), str(ROOT), *args]
 
 
 @pytest.mark.parametrize("scenario,status", [("vulnerable", "FAIL"), ("hardened", "PASS")])

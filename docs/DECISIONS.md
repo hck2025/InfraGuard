@@ -7,3 +7,6 @@
 - 2026-12-12: pytest는 pip의 기존 HTTP 캐시 wheel에서, jsonschema는 WSL에 설치된 4.10.3과 순수 Python 의존성에서 가상환경에 복사하여 오프라인 검증한다. 요구사항의 jsonschema 최소 버전을 4.10으로 둔다(Draft 2020-12 지원).
 - 2026-12-12: Dockerfile은 작성하되 외부 다운로드 금지로 빌드하지 않는다. 이 환경의 Linux 검증은 WSL root 소유 임시 fixture만 사용한다. shellcheck는 미설치로 선택 검증을 생략한다.
 - 2026-12-12: M4의 pwsh 표기는 §2 PowerShell 5.1 호환 및 §7 powershell 허용과 함께 해석한다. 설치된 Windows PowerShell 5.1에서 스크립트 자체를 facts 모드로 실행하여 리포트를 생성한다(리포트 모방 금지 준수). .ps1은 5.1의 한국어 해석을 위해 UTF-8 BOM을 사용한다.
+- 2026-12-12: run_all은 외부 통신 금지 때문에 Docker 이미지 자동 pull/build 대신 이미 로컬에 있는 프로젝트 이미지만 network=none으로 실행하고, 없으면 fixture로 대체한다. Dockerfile의 수동 빌드는 별도 환경에서 수행할 수 있도록 문서화한다.
+- 2026-12-12: npm 캐시의 실제 tarball에서 메타데이터를 복원해 격리된 로컬 캐시를 만들었다. 이어 로컬에 제공된 Recharts 3.11.3 캐시를 확인해 정식 의존성으로 고정했으며 모든 npm 설치는 --offline으로 실행했다. SVG 대체 구현은 최종 코드에서 제거했다.
+- 2026-12-12: 별도 TypeScript ESLint 파서 다운로드를 피하기 위해 TS/TSX 실행 코드를 TypeScript 내장 변환기로 JSX 변환 후 ESLint로 검사하고, 원본의 타입·미사용 선언은 strict tsc로 검사한다.
