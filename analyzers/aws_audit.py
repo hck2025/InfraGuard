@@ -41,13 +41,20 @@ def statements(doc):
 def outcome(items, predicate, label):
     if not items:
         return "NA", f"{label}: 대상 없음"
-    bad = [str(i.get("Name", i.get("UserName", i.get("InstanceId", i.get("VolumeId", i.get("GroupId", "대상")))))) for i in items if not predicate(i)]
-    return ("FAIL" if bad else "PASS", f"{label}: 대상 {len(items)}개, 미충족 {bad}")
+    names = ("Name", "UserName", "InstanceId", "VolumeId", "GroupId", "FunctionName")
+    bad = [next((str(i[k]) for k in names if k in i), "대상") for i in items if not predicate(i)]
+    allowed = (*names, "PublicAccessBlockConfiguration", "Policy", "Versioning", "ServerSideEncryptionConfiguration", "IpPermissions", "MetadataOptions", "Encrypted", "CreateDate", "Status", "FunctionUrlConfig", "RolePolicies")
+    values = [{k: value for k, value in item.items() if k in allowed} for item in items]
+    for item, value in zip(items, values):
+        if "MFADevices" in item: value["MFADeviceCount"] = len(item["MFADevices"])
+        if "AccessKeyId" in item: value["AccessKeyId"] = mask(item["AccessKeyId"])
+    return ("FAIL" if bad else "PASS", f"{label}: 대상 {len(items)}개, 미충족 {bad}; 실제 값=" + json.dumps(values, ensure_ascii=False, sort_keys=True))
 
 
 def check_aws_01(d):
     account = d["s3"].get("AccountPublicAccessBlock", {})
-    return outcome(d["s3"]["Buckets"], lambda b: all(b.get("PublicAccessBlockConfiguration", {}).get(k) is True or account.get(k) is True for k in BLOCK_KEYS), "공개 차단 설정")
+    status, evidence = outcome(d["s3"]["Buckets"], lambda b: all(b.get("PublicAccessBlockConfiguration", {}).get(k) is True or account.get(k) is True for k in BLOCK_KEYS), "공개 차단 설정")
+    return status, evidence + "; 계정 차단=" + json.dumps(account, sort_keys=True)
 
 
 def check_aws_02(d):
@@ -100,7 +107,7 @@ def check_aws_09(d):
 def check_aws_10(d):
     as_of = datetime.fromisoformat(d["meta"]["as_of"].replace("Z", "+00:00"))
     keys = [{**k, "Name": u["UserName"] + ":" + mask(k["AccessKeyId"])} for u in d["iam"]["Users"] for k in u.get("AccessKeys", []) if k["Status"] == "Active"]
-    return outcome(keys, lambda k: 0 <= (as_of - datetime.fromisoformat(k["CreateDate"].replace("Z", "+00:00"))).days <= 90, "활성 키 나이 0~90일")
+    return outcome(keys, lambda k: 0 <= (as_of - datetime.fromisoformat(k["CreateDate"].replace("Z", "+00:00"))).total_seconds() <= 90 * 86400, "활성 키 나이 0~90일")
 
 
 def iam_policies(data):
@@ -117,7 +124,7 @@ def iam_policies(data):
 
 def check_aws_11(d):
     bad = [s for p in iam_policies(d["iam"]) for s in statements(p) if s.get("Effect") == "Allow" and any(a in ("*", "*:*") for a in rows(s.get("Action", []))) and "*" in rows(s.get("Resource", []))]
-    return ("FAIL" if bad else "PASS", f"사용자·그룹·역할 관리자 와일드카드 Allow {len(bad)}개")
+    return ("FAIL" if bad else "PASS", f"사용자·그룹·역할 관리자 와일드카드 Allow {len(bad)}개; Action/Resource=" + json.dumps([{k: s.get(k) for k in ('Action', 'Resource')} for s in bad], sort_keys=True))
 
 
 def check_aws_12(d):
@@ -154,7 +161,7 @@ def check_aws_15(d):
 def check_aws_16(d):
     trails = d["cloudtrail"]["Trails"]
     good = any(t.get("IsMultiRegionTrail") is True and t.get("IsLogging") is True for t in trails)
-    return ("PASS" if good else "FAIL", f"다중 리전 로깅 트레일 {sum(t.get('IsMultiRegionTrail') is True and t.get('IsLogging') is True for t in trails)}개")
+    return ("PASS" if good else "FAIL", f"다중 리전 로깅 트레일 {sum(t.get('IsMultiRegionTrail') is True and t.get('IsLogging') is True for t in trails)}개; 실제 값=" + json.dumps([{k: t.get(k) for k in ('Name', 'IsMultiRegionTrail', 'IsLogging')} for t in trails], sort_keys=True))
 
 
 def audit(directory, scenario, fixed_time=FIXED_TIME):

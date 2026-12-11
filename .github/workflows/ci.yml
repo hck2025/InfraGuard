@@ -1,0 +1,42 @@
+name: InfraGuard CI
+
+# PR/manual only: this session must not start external dependency downloads.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Generate offline synthetic PCAPs
+        run: python samples/pcap/generate.py --backend scapy
+      - name: Test all analyzers
+        run: python -m pytest -q
+      - name: Run fixture pipeline and validate reports
+        run: |
+          python tools/run_all.py --skip-docker
+          python tools/validate.py
+          python tools/check_secrets.py
+          git diff --exit-code -- reports web/public/data/combined.json docs/CHECKLIST.md
+      - name: Build and lint dashboard
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npm run lint
+          npx tsc --noEmit

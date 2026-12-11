@@ -1,7 +1,7 @@
 from dataclasses import asdict
 from pathlib import Path
 import pytest
-from analyzers.aws_audit import audit, check_aws_05, check_aws_11, check_aws_02
+from analyzers.aws_audit import audit, check_aws_05, check_aws_11, check_aws_02, check_aws_10
 from analyzers.common import dumps
 from tools.validate import validate
 
@@ -30,3 +30,12 @@ def test_ipv6_and_group_admin_policy():
 def test_tls_condition_is_not_access_restriction():
     data = {"s3": {"Buckets": [{"Name": "demo", "Policy": {"Statement": [{"Effect": "Allow", "Principal": {"AWS": "*"}, "Condition": {"Bool": {"aws:SecureTransport": "true"}}}]}}]}}
     assert check_aws_02(data)[0] == "FAIL"
+
+
+def test_key_age_boundary_and_actual_evidence():
+    data = {"meta": {"as_of": "2026-12-12T00:00:00Z"}, "iam": {"Users": [{"UserName": "demo", "AccessKeys": [{"AccessKeyId": "AKIAEXAMPLEFAKEKEY01", "CreateDate": "2026-09-13T00:00:00Z", "Status": "Active"}]}]}}
+    assert check_aws_10(data)[0] == "PASS"
+    data["iam"]["Users"][0]["AccessKeys"][0]["CreateDate"] = "2026-09-12T23:59:59Z"
+    assert check_aws_10(data)[0] == "FAIL"
+    report = audit("samples/aws/vulnerable", "vulnerable")
+    assert '"HttpTokens": "optional"' in report.findings[6].evidence

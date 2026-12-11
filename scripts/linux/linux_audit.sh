@@ -108,7 +108,7 @@ check_lnx_09() {
     while IFS= read -r file; do
         [ -z "$file" ] && continue
         base=${file##*/}
-        case "$base" in passwd|su|sudo|mount|umount|chsh|chfn|newgrp|gpasswd|ping|ssh-keysign|unix_chkpwd|expiry|polkit-agent-helper-1|dbus-daemon-launch-helper) ;; *) bad+="${file//"$ROOT"/} ";; esac
+        case "$base" in passwd|su|sudo|mount|umount|chsh|chfn|newgrp|gpasswd|ping|ssh-keysign|ssh-agent|unix_chkpwd|expiry|chage|crontab|polkit-agent-helper-1|dbus-daemon-launch-helper) ;; *) bad+="${file//"$ROOT"/} ";; esac
     done <<< "$files"
     decide "$([ -z "$bad" ] && echo 1)" "허용 목록 외 SUID/SGID=${bad:-없음}"
 }

@@ -12,3 +12,7 @@
 - 2026-12-12: 별도 TypeScript ESLint 파서 다운로드를 피하기 위해 TS/TSX 실행 코드를 TypeScript 내장 변환기로 JSX 변환 후 ESLint로 검사하고, 원본의 타입·미사용 선언은 strict tsc로 검사한다.
 - 2026-12-12: DNS 터널링 의심 임계값은 같은 출발지·목적지에서 조건을 만족하는 질의 5개, 레이블 엔트로피는 Shannon bits/character로 결정했다. 스캔/SSH는 60초 슬라이딩 윈도우이며 SSH SYN 재전송은 제외한다.
 - 2026-12-12: M6 시작 시 scapy가 없어 classic Ethernet/IPv4 표준 라이브러리 코덱도 구현했다. 이후 로컬 scapy 2.8.0 설치본이 확인되어 커밋 PCAP은 scapy로 생성·검증했고, 대체 코덱과의 판독 결과도 테스트했다. 드라이버 없이 파일만 읽고 쓴다.
+- 2026-12-12: 외부 다운로드 금지 상태에서 hosted CI를 자동 시작하지 않도록 CI는 pull_request/workflow_dispatch로 구성했다. 사용자 후속 PR/수동 실행은 GitHub 환경에서 표준 의존성 설치를 수행하며, 이 세션에는 실행하지 않았다.
+- 2026-12-12: 브라우저 도구의 browser host 및 native pipe가 모두 연결되지 않아 화면 직접 조작 검증은 미수행으로 기록하고 README의 스크린샷 자리를 유지한다. Netlify는 방법만 요청되었으므로 배포하지 않는다.
+- 2026-12-12: 최종 리뷰에서 AWS evidence에 실제 설정값을 추가했고 액세스 키 90일 경계는 초 단위로 평가했다. Linux SUID 허용 목록에는 표준 chage/crontab/ssh-agent도 포함했다.
+- 2026-12-12: 작업 중 별도 생성된 루트 package.json/package-lock.json은 작성 주체가 확인되지 않아 보존하며 마일스톤 커밋에 포함하지 않는다. 실제 웹 의존성은 web/package*.json에 고정되어 있다.
