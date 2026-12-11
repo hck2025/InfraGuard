@@ -1,0 +1,5 @@
+644 etc/passwd
+400 etc/shadow
+644 etc/demo-writable
+755 usr/local/bin/unsafe-demo
+644 etc/crontab

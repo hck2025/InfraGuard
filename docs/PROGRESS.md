@@ -8,14 +8,16 @@
 - [x] M2 Network 분석
   - iptables filter·CIDR·포트 범위·상태·섀도잉, WireGuard/OpenVPN 점검 구현.
   - 전체 14 passed. 취약 10 FAIL / 조치 10 PASS, 미지원 옵션 근거 기록과 누락 NA 검증.
-- [ ] M3 Linux 점검
+- [x] M3 Linux 점검
+  - 읽기 전용 Bash 15개 점검·권한 fixture·Dockerfile 2종 구현. WSL 임시 디렉터리에서 취약 15 FAIL / 조치 15 PASS.
+  - 전체 17 passed, Bash 문법과 리포트 스키마 검증 통과. shellcheck 미설치로 해당 선택 검증은 생략.
 - [ ] M4 Windows 점검
 - [ ] M5 파이프라인 및 웹
 - [ ] M6 PCAP 분석
 - [ ] M7 문서 및 CI, 최종 점검
 
 ## 다음 할 일
-M3 Linux 점검 구현.
+M4 Windows 점검 구현.
 
 ## 알려진 이슈
 외부 다운로드 금지. 의존성은 로컬 캐시에서 확인 중이며 미설치 항목은 실행 결과와 구분하여 기록한다.

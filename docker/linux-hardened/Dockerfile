@@ -1,0 +1,4 @@
+FROM ubuntu:24.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openssh-server libpam-pwquality rsyslog cron iproute2 && rm -rf /var/lib/apt/lists/*
+RUN printf '\nPermitRootLogin no\nPasswordAuthentication no\nMaxAuthTries 3\nPermitEmptyPasswords no\nX11Forwarding no\n' >> /etc/ssh/sshd_config && printf 'minlen = 12\nminclass = 3\n' > /etc/security/pwquality.conf && sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS 90/' /etc/login.defs && printf 'auth required pam_faillock.so deny=5\n' >> /etc/pam.d/common-auth && printf 'auth required pam_wheel.so\n' >> /etc/pam.d/su && chmod 400 /etc/shadow && printf 'TMOUT=600\nreadonly TMOUT\nexport TMOUT\n' > /etc/profile.d/timeout.sh && printf 'auth,authpriv.* /var/log/auth.log\n' > /etc/rsyslog.d/50-auth.conf
+CMD ["bash"]

@@ -1,0 +1,7 @@
+# PermitRootLogin no
+pErMiTrOoTlOgIn yes
+PermitRootLogin no
+PasswordAuthentication no
+MaxAuthTries 3
+PermitEmptyPasswords no
+X11Forwarding no
